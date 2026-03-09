@@ -1,0 +1,250 @@
+/* ============================================================
+   STYLE.CSS — Layout and styling for the 3D Flower Pot Generator
+   ============================================================ */
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Header ---------- */
+header {
+    text-align: center;
+    padding: 18px 20px 10px;
+    background: #16213e;
+    border-bottom: 2px solid #0f3460;
+}
+
+header h1 {
+    font-size: 1.6rem;
+    color: #e94560;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #a0a0b8;
+    margin-top: 4px;
+}
+
+/* ---------- Main Split Layout ---------- */
+main {
+    display: flex;
+    flex: 1;
+    gap: 0;
+    min-height: 0;
+}
+
+/* --- Left Panel: Drawing --- */
+#drawing-panel {
+    width: 420px;
+    min-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px;
+    background: #16213e;
+    border-right: 2px solid #0f3460;
+}
+
+#drawing-panel h2 {
+    font-size: 1rem;
+    color: #e94560;
+    margin-bottom: 4px;
+}
+
+.hint {
+    font-size: 0.78rem;
+    color: #8888a8;
+    text-align: center;
+    margin-bottom: 10px;
+    max-width: 380px;
+    line-height: 1.4;
+}
+
+/* --- The 2D Canvas --- */
+#drawing-canvas {
+    background: #0d1117;
+    border: 2px solid #0f3460;
+    border-radius: 8px;
+    cursor: crosshair;
+    display: block;
+    /* Subtle inner shadow to give depth */
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* --- Right Panel: 3D Viewport --- */
+#viewport-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px;
+    background: #1a1a2e;
+    min-width: 0;
+}
+
+#viewport-panel h2 {
+    font-size: 1rem;
+    color: #e94560;
+    margin-bottom: 8px;
+}
+
+#three-container {
+    flex: 1;
+    width: 100%;
+    min-height: 400px;
+    background: #0d1117;
+    border: 2px solid #0f3460;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* The canvas Three.js creates inside the container */
+#three-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ---------- Controls ---------- */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.slider-group label {
+    font-size: 0.78rem;
+    color: #b0b0c8;
+}
+
+.slider-group label span {
+    color: #e94560;
+    font-weight: bold;
+}
+
+input[type="range"] {
+    width: 180px;
+    accent-color: #e94560;
+    cursor: pointer;
+}
+
+button {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#btn-clear {
+    background: #533a3e;
+    color: #f0b0b0;
+}
+#btn-clear:hover {
+    background: #6b3a40;
+}
+
+#btn-undo {
+    background: #3a4a53;
+    color: #b0d0f0;
+}
+#btn-undo:hover {
+    background: #3a5a6b;
+}
+
+.color-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.color-group label {
+    font-size: 0.78rem;
+    color: #b0b0c8;
+}
+
+input[type="color"] {
+    width: 50px;
+    height: 30px;
+    border: 2px solid #0f3460;
+    border-radius: 4px;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 2px;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 2px;
+}
+
+#btn-export {
+    background: #0f3460;
+    color: #90c0ff;
+    padding: 10px 28px;
+    font-size: 0.95rem;
+}
+#btn-export:hover {
+    background: #1a4a80;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    text-align: center;
+    padding: 10px;
+    font-size: 0.72rem;
+    color: #555570;
+    background: #16213e;
+    border-top: 1px solid #0f3460;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    main {
+        flex-direction: column;
+    }
+    #drawing-panel {
+        width: 100%;
+        min-width: unset;
+        border-right: none;
+        border-bottom: 2px solid #0f3460;
+    }
+    #three-container {
+        min-height: 350px;
+    }
+}

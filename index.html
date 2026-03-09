@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Flower Pot Generator</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!--
+        IMPORTMAP: This tells the browser where to find the Three.js library modules
+        when we use "import ... from 'three'" in our JavaScript code.
+        We load Three.js and its add-ons (OrbitControls, STLExporter) from the unpkg CDN.
+        No installation or build step required — the browser fetches them directly.
+    -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <h1>🌸 3D Flower Pot Generator</h1>
+        <p class="subtitle">Draw a profile silhouette → Generate a 3D pot via Surface of Revolution → Export to STL</p>
+    </header>
+
+    <main>
+        <!-- ==================== LEFT PANEL: 2D Drawing ==================== -->
+        <section id="drawing-panel">
+            <h2>1. Draw Profile</h2>
+            <p class="hint">Draw the <strong>right-half silhouette</strong> of your pot on the canvas. The dashed line is the axis of revolution (Y-axis).</p>
+
+            <canvas id="drawing-canvas" width="400" height="500"></canvas>
+
+            <div class="controls">
+                <button id="btn-clear">✕ Clear Drawing</button>
+                <button id="btn-undo">↩ Undo</button>
+            </div>
+        </section>
+
+        <!-- ==================== RIGHT PANEL: 3D Viewport + Controls ==================== -->
+        <section id="viewport-panel">
+            <h2>2. 3D Preview</h2>
+
+            <!-- Three.js will render into this container -->
+            <div id="three-container"></div>
+
+            <!-- Parameter controls -->
+            <div class="controls">
+                <div class="slider-group">
+                    <label for="slider-segments">Revolution Segments: <span id="val-segments">36</span></label>
+                    <input type="range" id="slider-segments" min="8" max="80" value="36" step="4">
+                </div>
+
+                <div class="slider-group">
+                    <label for="slider-thickness">Wall Thickness (mm): <span id="val-thickness">2.0</span></label>
+                    <input type="range" id="slider-thickness" min="0.5" max="6" value="2" step="0.5">
+                </div>
+
+                <div class="slider-group">
+                    <label for="slider-hole">Drainage Hole Radius (mm): <span id="val-hole">5.0</span></label>
+                    <input type="range" id="slider-hole" min="0" max="20" value="5" step="1">
+                </div>
+
+                <div class="color-group">
+                    <label for="color-top">Top Color:</label>
+                    <input type="color" id="color-top" value="#e94560">
+                </div>
+
+                <div class="color-group">
+                    <label for="color-bottom">Bottom Color:</label>
+                    <input type="color" id="color-bottom" value="#c67044">
+                </div>
+
+                <button id="btn-export">⬇ Export STL</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Course Project — Custom 3D Flower Pot Generator | Mohamed · Yanis · Rachid</p>
+    </footer>
+
+    <!-- Load our application code as an ES module -->
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
